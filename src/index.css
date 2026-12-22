@@ -1,0 +1,736 @@
+@import "@fontsource/kalam/latin-700.css";
+@import "tailwindcss";
+@import "@fontsource/anton/latin-400.css";
+@import "@fontsource/space-grotesk/latin-700.css";
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+@layer base {
+  body {
+    color: #17181e;
+    font:
+      700 16px "Space Grotesk",
+      sans-serif;
+    background: #8ed6ff;
+  }
+  button {
+    cursor: pointer;
+    touch-action: none;
+  }
+  svg {
+    stroke-width: 2.6;
+  }
+}
+main,
+canvas,
+.world,
+.veil {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+}
+.world {
+  pointer-events: none;
+}
+.sign,
+header,
+header div,
+.logo,
+.menu,
+.round,
+footer,
+footer div,
+.score,
+a,
+.row,
+.back,
+.key,
+.map i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+header {
+  position: absolute;
+  top: 28px;
+  left: 3%;
+  right: 3%;
+  justify-content: space-between;
+  pointer-events: none;
+}
+header button,
+.sign {
+  pointer-events: auto;
+}
+.logo {
+  font: italic 36px Anton;
+  transform: rotate(-4deg);
+  letter-spacing: -1px;
+}
+.logo svg {
+  transform: rotate(-13deg);
+  filter: drop-shadow(-1px 2px #19191e);
+}
+.round,
+.menu,
+.key,
+.back {
+  background: #fffcf2;
+  border: 2.5px solid;
+  border-radius: 30px;
+  box-shadow: 0 3px #17181e;
+  height: 46px;
+  padding: 0 19px;
+  font-size: 17px;
+}
+.round {
+  width: 46px;
+  padding: 0;
+}
+.round:hover,
+.menu:hover,
+.key:active,
+.back:hover {
+  background: #ffd125;
+}
+.sign {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: #191920;
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 3px 0 #14141e55;
+  border-radius: 12px;
+  padding: 9px 15px;
+  white-space: nowrap;
+  font-size: clamp(14px, 1.2vw, 19px);
+  gap: 8px;
+}
+.sign svg {
+  color: #ffd123;
+}
+.sign:after,
+.sign:before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  border: 10px solid transparent;
+  border-top-color: white;
+  top: calc(100% + 1px);
+}
+.sign:after {
+  border-top-color: #191920;
+  top: calc(100% - 2px);
+}
+.sign:hover {
+  scale: 1.07;
+  transform-origin: 0 0;
+  color: #ffd123;
+}
+footer,
+.map,
+.score {
+  position: absolute;
+  bottom: 34px;
+}
+footer {
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 26px;
+}
+footer div {
+  gap: 4px;
+  position: relative;
+}
+footer label {
+  margin-left: 6px;
+  text-shadow: 0 1px 3px #fff;
+}
+footer b {
+  display: contents;
+}
+.key {
+  height: 33px;
+  min-width: 33px;
+  padding: 0 7px;
+  border: 2px solid;
+  border-radius: 7px;
+  font-size: 15px;
+}
+.score {
+  right: 3%;
+  border-radius: 13px;
+  background: #191920;
+  color: #fff;
+  padding: 7px 17px;
+  font-size: 13px;
+  transform: rotate(-3deg);
+  border: 2px solid white;
+  box-shadow: 0 3px #191920;
+}
+.score span {
+  font: 24px Anton;
+  letter-spacing: 2px;
+}
+.score strong {
+  position: absolute;
+  bottom: 110%;
+  color: #191920;
+  background: #ffd123;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.map {
+  left: 3%;
+  height: 142px;
+  aspect-ratio: 1;
+  border: 3px solid;
+  border-radius: 18px;
+  box-shadow:
+    0 4px,
+    inset 0 0 0 4px #fffaf2;
+  background: #e4dfd5;
+}
+.layout {
+  width: 88%;
+  height: 88%;
+  position: absolute;
+  inset: 6%;
+}
+.map i {
+  scale: 0.84;
+  transform-origin: top left;
+}
+.map i,
+.map span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.map i {
+  background: #191920;
+  border-radius: 50%;
+  width: 23px;
+  height: 23px;
+  color: white;
+}
+.map span {
+  filter: drop-shadow(0 1px white);
+}
+.veil {
+  display: grid;
+  place-items: center;
+  background: #10122165;
+  backdrop-filter: blur(5px);
+}
+section {
+  position: relative;
+  width: min(430px, 92%);
+  max-height: 90dvh;
+  overflow: auto;
+  background: #fffcf2;
+  border: 3px solid;
+  box-shadow: 6px 7px;
+  border-radius: 22px;
+  padding: 28px;
+}
+.close {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+h1 {
+  font: italic clamp(30px, 6vw, 42px) Anton;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+.row,
+article,
+a {
+  border-top: 2px solid;
+  padding: 14px 0;
+  width: 100%;
+  justify-content: start;
+}
+.row svg:last-child {
+  margin-left: auto;
+}
+.row:hover,
+a:hover {
+  background: #ffd123;
+}
+p {
+  margin-bottom: 20px;
+}
+.back {
+  margin-top: 20px;
+}
+@media (max-width: 950px) {
+  .map {
+    height: 110px;
+  }
+  .map i {
+    width: 18px;
+    height: 18px;
+  }
+  .score {
+    right: 2%;
+    padding: 6px 10px;
+  }
+  footer {
+    gap: 14px;
+  }
+  footer label {
+    font-size: 13px;
+  }
+}
+@media (max-width: 790px), (pointer: coarse) {
+  header {
+    top: 16px;
+  }
+  .logo {
+    font-size: 26px;
+    gap: 5px;
+  }
+  .logo svg {
+    width: 36px;
+  }
+  .round,
+  .menu {
+    height: 39px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .round {
+    width: 39px;
+    padding: 0;
+  }
+  .sign {
+    padding: 6px 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .sign svg {
+    width: 15px;
+  }
+  .map {
+    display: none;
+  }
+  .score {
+    top: 75px;
+    bottom: auto;
+    right: 4%;
+    font-size: 11px;
+  }
+  .score strong {
+    bottom: auto;
+    top: 110%;
+  }
+  .score span {
+    font-size: 16px;
+  }
+  .score svg {
+    width: 16px;
+  }
+  footer {
+    width: 94%;
+    bottom: 25px;
+    gap: 9px;
+  }
+  footer div:first-child {
+    margin-right: auto;
+  }
+  footer b {
+    display: block;
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  footer label {
+    display: none;
+  }
+  .key {
+    height: 45px;
+    min-width: 44px;
+    font-size: 0;
+  }
+  .key:after {
+    content: attr(aria-label);
+    font-size: 0;
+  }
+  button[aria-label="Space"]:after {
+    content: "Ollie";
+    font-size: 13px;
+  }
+  button[aria-label="F"]:after {
+    content: "Flip";
+    font-size: 13px;
+  }
+}
+footer label {
+  white-space: nowrap;
+}
+@media (max-width: 1040px) {
+  footer label {
+    display: none;
+  }
+}
+@media (max-width: 790px), (pointer: coarse) {
+  button[aria-label="G"]:after {
+    content: "Shove";
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .key {
+    min-width: 36px;
+    padding: 0 4px;
+  }
+  footer {
+    gap: 5px;
+  }
+}
+.darkPark .logo {
+  color: #fff9ea;
+  text-shadow: 2px 2px #141419;
+}
+.darkPark .logo svg {
+  color: #141419;
+}
+.trickSelect {
+  display: flex;
+  align-items: center;
+}
+.darkPark footer label {
+  color: white;
+  text-shadow: 1px 2px 4px #161220;
+}
+.credit {
+  font-size: 12px;
+  padding-bottom: 0;
+}
+.trickSelect {
+  display: none;
+}
+.score strong {
+  animation: stamp 0.24s ease-out;
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 1.24;
+    translate: -6% 6%;
+  }
+}
+@media (max-width: 790px), (pointer: coarse) {
+  .playing .trickSelect {
+    display: flex;
+    position: absolute;
+    bottom: 80px;
+    right: 3%;
+    color: white;
+    background: #18191ee8;
+    padding: 5px 11px;
+    gap: 6px;
+    font-size: 13px;
+    border-radius: 6px;
+  }
+}
+main {
+  background: #100b1b;
+}
+.titleScreen :is(header, footer, .score, .map, .world, .trickSelect) {
+  visibility: hidden;
+}
+.playing :is(header, footer, .score, .map, .world, .trickSelect) {
+  animation: arrive 0.5s 1.42s both;
+}
+.opening,
+.motes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.opening {
+  background: radial-gradient(ellipse at 36% 47%, transparent 26%, #0d0a1266 76%, #090911ad);
+  color: #fffafc;
+  font:
+    700 clamp(28px, min(4.2vw, 7.1vh), 94px)/1.05 Kalam,
+    cursive;
+  pointer-events: none;
+}
+.motes i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px 1px #ffc473;
+  background: #fff4d6;
+  animation: drift 6s infinite linear;
+  opacity: 0;
+}
+.motes i:nth-child(3n) {
+  width: 1px;
+  height: 1px;
+}
+.motes i:nth-child(7n) {
+  width: 4px;
+  height: 4px;
+  filter: blur(1px);
+}
+.launchPad {
+  position: absolute;
+  left: 36.5%;
+  top: 54%;
+  translate: -50% -50%;
+  width: 82vh;
+  height: 67%;
+  border-radius: 50%;
+}
+.opening button {
+  pointer-events: auto;
+}
+.loading {
+  position: absolute;
+  left: 36.5%;
+  top: 40%;
+  translate: -50% -50%;
+  font-size: 0.42em;
+  white-space: nowrap;
+  animation: arrive 0.45s both;
+}
+.invite {
+  position: absolute;
+  top: 33%;
+  left: 56%;
+  text-align: center;
+  rotate: -9deg;
+  animation: popIn 0.74s cubic-bezier(0.18, 1.75, 0.4, 1) both;
+  transform-origin: left bottom;
+  filter: drop-shadow(0 4px 6px #0c041096);
+}
+.enter {
+  position: relative;
+  display: block;
+  font: inherit;
+  transition: scale 0.2s;
+  animation: sway 4.5s ease-in-out infinite alternate;
+}
+.enter span {
+  display: block;
+  white-space: nowrap;
+}
+.enter > span:nth-child(3) {
+  margin-top: 0.12em;
+  letter-spacing: -0.045em;
+  font-size: 1.12em;
+}
+.enter kbd {
+  display: inline-block;
+  font: inherit;
+  font-size: 0.76em;
+  background: #fffafa;
+  color: #1b1820;
+  line-height: 1;
+  padding: 0.19em 0.32em 0.015em;
+  border-radius: 0.2em;
+  box-shadow:
+    0 0.115em #b18a50,
+    0 0.125em 0 0.06em #211032;
+  rotate: 3deg;
+  animation: keyTap 3.5s 1.4s ease-in-out infinite;
+}
+.enter .touch {
+  display: none;
+}
+.enter:hover {
+  scale: 1.055;
+}
+.enter:active {
+  scale: 0.96;
+}
+.enter svg {
+  position: absolute;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-width: 5;
+  pointer-events: none;
+}
+.enter .swoop {
+  width: 2.35em;
+  left: -1.92em;
+  top: 1.38em;
+  stroke-dasharray: 265;
+  animation: sketch 0.56s 0.45s both;
+}
+.enter .rays {
+  width: 0.75em;
+  right: -0.73em;
+  top: -0.46em;
+  stroke-width: 4;
+  animation: popIn 0.45s 0.55s ease-out both;
+}
+.enter .underline {
+  top: 98%;
+  width: 3.5em;
+  left: 50%;
+  translate: -50% 0;
+  stroke: #ffc360;
+  stroke-dasharray: 380;
+  animation: sketch 0.45s 0.28s both;
+}
+.soundChoice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2.35em auto 0;
+  gap: 0.43em;
+  font-size: 0.4em;
+  color: #fff7ea;
+  rotate: 3deg;
+  transition:
+    color 0.2s,
+    scale 0.2s;
+  padding: 0.35em 0.45em;
+}
+.soundChoice svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+.soundChoice:hover {
+  color: white;
+  scale: 1.08;
+}
+@keyframes popIn {
+  from {
+    scale: 0.01;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@keyframes keyTap {
+  0%,
+  12%,
+  100% {
+    transform: translateY(0);
+  }
+  6% {
+    transform: translateY(0.08em);
+    box-shadow: 0 0.035em #b18a50;
+  }
+}
+@keyframes sketch {
+  from {
+    stroke-dashoffset: 380;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sway {
+  to {
+    translate: 0 -0.09em;
+    rotate: 2deg;
+  }
+}
+@keyframes drift {
+  0% {
+    translate: 0 65px;
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.76;
+  }
+  100% {
+    translate: 30px -80px;
+    opacity: 0;
+  }
+}
+@media (pointer: coarse) {
+  .enter .keyboard {
+    display: none;
+  }
+  .enter .touch {
+    display: block;
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  .opening {
+    font-size: min(9.1vw, 5.6vh);
+  }
+  .invite {
+    top: 6%;
+    left: 50%;
+    translate: -43% 0;
+  }
+  .launchPad {
+    left: 50%;
+    top: 64%;
+    width: 99%;
+    height: 51%;
+  }
+  .loading {
+    left: 50%;
+    top: 24%;
+  }
+  .enter .swoop {
+    left: -1.62em;
+    top: 1.62em;
+    rotate: -53deg;
+    width: 2.05em;
+  }
+  .soundChoice {
+    font-size: 0.52em;
+    margin-top: 1.4em;
+  }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 9/10) {
+  .opening {
+    font-size: min(4vw, 7vh);
+  }
+  .soundChoice {
+    font-size: 0.6em;
+    margin-top: 1.7em;
+  }
+}

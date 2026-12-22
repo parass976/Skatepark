@@ -1,0 +1,11 @@
+{
+  "title": "Skateboard",
+  "description": "An interactive skate park portfolio where visitors explore a skateboard-themed world to discover the creator’s skills, projects, and achievements.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
