@@ -30,7 +30,7 @@ const stops = [
     x: -8,
     z: -7,
     body: [
-      "I’m Ethicss, a penetration tester focused on web applications, networks and cloud security.",
+      "I’m asdf, a penetration tester focused on web applications, networks and cloud security.",
       "I help teams understand security risks, prioritize fixes and protect the people who use their products.",
     ],
     items: ["OSCP", "CEH", "eJPT", "CompTIA Security+"],
@@ -399,8 +399,8 @@ export default function App() {
                   <article key={t}>{t}</article>
                 ))}
                 {page === 4 && (
-                  <a href="mailto:asdf@proton.me">
-                    asdf@proton.me <ArrowUpRight />
+                  <a href="mailto:mail@swosteekpoudel.com.np">
+                    mail@swosteekpoudel.com.np <ArrowUpRight />
                   </a>
                 )}
                 <button className="back" onClick={() => show(6)}>
